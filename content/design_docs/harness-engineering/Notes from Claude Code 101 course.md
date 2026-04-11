@@ -13,6 +13,9 @@ Core Process:
 3. Formulates plan to solve issue
 4. Takes action (updates files, runs tests)
 
+[[muffins]]
+
+
 Key Limitation: Language models only process text input/output - cannot directly read files, run commands, or interact with external systems.
 
 Tool Use System = method enabling language models to perform actions:
