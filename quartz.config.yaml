@@ -188,13 +188,13 @@ plugins:
   - source: github:quartz-community/darkmode
     enabled: true
     layout:
-      position: left
+      position: right
       priority: 30
       group: toolbar
   - source: github:quartz-community/reader-mode
     enabled: true
     layout:
-      position: left
+      position: right
       priority: 35
       group: toolbar
   - source: github:quartz-community/breadcrumbs
