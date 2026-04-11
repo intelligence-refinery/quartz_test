@@ -1,1 +1,8 @@
-{}
+{
+	"nodes":[
+		{"id":"de63336be039e6b4","x":-125,"y":-30,"width":250,"height":60,"type":"text","text":"Hello!"},
+		{"id":"73f428a05e8e4c3d","x":220,"y":-370,"width":400,"height":400,"type":"file","file":"content/design_docs/professional-development/resources/solidify-soft-skills.md"},
+		{"id":"eb9ebf60225c06a5","x":-620,"y":-370,"width":400,"height":400,"type":"file","file":"content/design_docs/professional-development/resources/Solidify Your Soft Skills.pdf"}
+	],
+	"edges":[]
+}

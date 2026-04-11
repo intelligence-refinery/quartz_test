@@ -7,12 +7,11 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: "intelligence-refinery.github.io/quartz_test/"
+  baseUrl: intelligence-refinery.github.io/quartz_test/
   ignorePatterns:
     - private
     - templates
     - .obsidian
-    - content/**/**/*.{base,canvas}
   theme:
     fontOrigin: googleFonts
     cdnCaching: true
