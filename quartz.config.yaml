@@ -80,8 +80,8 @@ plugins:
   - source: github:quartz-community/table-of-contents
     enabled: true
     layout:
-      position: left
-      priority: 20
+      position: right
+      priority: 100
   - source: github:quartz-community/crawl-links
     enabled: true
     options:
@@ -153,7 +153,7 @@ plugins:
   - source: github:quartz-community/search
     enabled: true
     layout:
-      position: right
+      position: left
       priority: 20
       group: toolbar
       groupOptions:
@@ -164,7 +164,7 @@ plugins:
       hideWhenEmpty: true
     layout:
       position: right
-      priority: 10
+      priority: 90
   - source: github:quartz-community/article-title
     enabled: true
     layout:
@@ -188,13 +188,13 @@ plugins:
   - source: github:quartz-community/darkmode
     enabled: true
     layout:
-      position: right
+      position: left
       priority: 30
       group: toolbar
   - source: github:quartz-community/reader-mode
     enabled: true
     layout:
-      position: right
+      position: left
       priority: 35
       group: toolbar
   - source: github:quartz-community/breadcrumbs
