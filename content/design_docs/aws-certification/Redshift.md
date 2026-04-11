@@ -16,6 +16,14 @@ What qualities should this dish have?
 
 ## Mise en Place
 
+:::{.margin}
+This is margin note for the xyz
+
+It can span several lines and include complex formatting.
+
+Perfect for detailed asides and commentary!
+:::
+
 ### High Performance
 
 | **Element**                                             | **What it is**                                                                                                                                                                                                                                                 | What it does                                                                                                                                                                                                                                                       |
