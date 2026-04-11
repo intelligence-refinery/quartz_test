@@ -4,3 +4,6 @@ views:
     filters:
       and:
         - file.folder == "content/design_docs/team_dynamics"
+    order:
+      - file.name
+      - file.path

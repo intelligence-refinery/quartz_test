@@ -12,7 +12,7 @@ configuration:
     - private
     - templates
     - .obsidian
-    - content/**/*.{base,canvas}
+    - content/**/**/*.{base,canvas}
   theme:
     fontOrigin: googleFonts
     cdnCaching: true
