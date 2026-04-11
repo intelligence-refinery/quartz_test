@@ -1,0 +1,10 @@
+{
+  "name": "MarginNotes",
+  "description": "Transform margin note syntax into styled aside elements",
+  "kind": "transformer",
+  "homepage": ".",
+  "version": "1.0.0",
+  "author": "",
+  "license": "MIT",
+  "entrypoint": "index.ts"
+}
