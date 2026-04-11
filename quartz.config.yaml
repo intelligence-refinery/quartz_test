@@ -79,7 +79,9 @@ plugins:
     order: 40
   - source: github:quartz-community/table-of-contents
     enabled: true
-    order: 50
+    layout:
+      position: left
+      priority: 20
   - source: github:quartz-community/crawl-links
     enabled: true
     options:
@@ -146,13 +148,13 @@ plugins:
   - source: github:quartz-community/graph
     enabled: true
     layout:
-      position: right
-      priority: 10
+      position: left
+      priority: 40
   - source: github:quartz-community/search
     enabled: true
     layout:
       position: left
-      priority: 20
+      priority: 10
       group: toolbar
       groupOptions:
         grow: true

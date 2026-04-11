@@ -31,7 +31,7 @@ draft: false
 
 <div class="section-card">
 
-## 🥖 [Baking](/baking.md)
+## 🥖 [Baking](/baking)
 
 - [Bread](bread.md) - Recipes and techniques for baking.
 
