@@ -154,15 +154,17 @@ plugins:
     enabled: true
     layout:
       position: right
-      priority: 10
+      priority: 20
       group: toolbar
       groupOptions:
         grow: true
   - source: github:quartz-community/backlinks
     enabled: true
+    options:
+      hideWhenEmpty: true
     layout:
       position: right
-      priority: 30
+      priority: 10
   - source: github:quartz-community/article-title
     enabled: true
     layout:
