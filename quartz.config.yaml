@@ -82,6 +82,8 @@ plugins:
     layout:
       position: right
       priority: 100
+    options:
+      collapseByDefault: true
   - source: github:quartz-community/crawl-links
     enabled: true
     options:
