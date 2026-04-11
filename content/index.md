@@ -6,7 +6,7 @@ draft: false
 
 <div class="section-card">
 
-## 📚 [Handbooks](/Handbooks.md)
+📚 [**Handbooks**](/Handbooks.md)
 
 - [Getting Started with Claude Code](getting-started-with-cc.md) - Guides and documentation for working effectively with AI coding assistants.
 

@@ -67,8 +67,8 @@ a {
   ul li {
     transition: all 0.2s ease;
     border-radius: 4px;
-    padding: 0.4rem 0.6rem;
-    margin-bottom: 0.25rem;
+    padding: 0.1rem 0.6rem;
+    margin-bottom: 0;
 
     &:hover {
       background-color: var(--lightgray);
@@ -83,8 +83,8 @@ a {
 // Card styling for folder containers (keep sidebar clean)
 .folder-container {
   border-radius: 4px;
-  padding: 0.4rem 0.6rem;
-  margin-bottom: 0.25rem;
+  padding: 0.1rem 0.6rem;
+  margin-bottom: 0;
   transition: all 0.2s ease;
 
   &:hover {
