@@ -159,8 +159,6 @@ plugins:
     enabled: true
     layout:
       position: afterBody
-      priority: 90
-      group: footerbar
   - source: github:quartz-community/search
     enabled: true
     layout:
@@ -170,13 +168,11 @@ plugins:
       groupOptions:
         grow: true
   - source: github:quartz-community/backlinks
-    enabled: true
+    enabled: false
     options:
       hideWhenEmpty: true
     layout:
-      position: afterBody
-      priority: 50
-      group: footerbar
+      position: left
   - source: github:quartz-community/article-title
     enabled: true
     layout:

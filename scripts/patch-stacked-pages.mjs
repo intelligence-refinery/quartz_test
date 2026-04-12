@@ -10,6 +10,10 @@
  *
  * The fix strips the base path from the stored slug so resolveBasePath() sees
  * only the page-relative part ("handbook/getting-started-with-cc").
+ *
+ * Uses regex matching anchored to the getBasePath function so it is resilient
+ * to minifier variable-name changes and doesn't accidentally patch the example
+ * component's getCurrentSlug (which has the same signature).
  */
 import { readFileSync, writeFileSync } from "fs"
 import { join } from "path"
@@ -24,22 +28,57 @@ try {
   process.exit(0)
 }
 
-// Match the minified getCurrentSlug() function (compiled as "d") inside the
-// stacked_inline_default string. The function stores the raw pathname without
-// stripping the base path first.
-const original =
-  `function d(){let u=window.location.pathname;return u.startsWith("/")&&(u=u.slice(1)),u.endsWith("/")&&(u=u.slice(0,-1)),u||"index"}`
-
-// Replacement strips the base path (from getBasePath() / "h()") before returning,
-// so the stored slug is relative to the site root (not including the subdir prefix).
-const patched =
-  `function d(){let u=window.location.pathname;u.startsWith("/")&&(u=u.slice(1));u.endsWith("/")&&(u=u.slice(0,-1));let p=h();p.startsWith("/")&&(p=p.slice(1));if(p&&u.startsWith(p+"/")){u=u.slice(p.length+1)}else if(p&&u===p){return"index"}return u||"index"}`
-
-const result = content.replace(original, patched)
-
-if (result === content) {
-  console.log("ℹ stacked-pages patch: pattern not found (already patched or plugin changed)")
-} else {
-  writeFileSync(distFile, result)
-  console.log("✓ Patched stacked-pages: getCurrentSlug() now strips base path before storing slug")
+// Find getBasePath() by its unique body.
+// Compiled form: function <X>(){return typeof document>"u"?"":document.body?.dataset?.basepath??""}
+// This only appears in the stacked inline script, not the example one.
+const getBasePathRegex =
+  /function (\w+)\(\)\{return typeof document>"u"\?"":document\.body\?\.dataset\?\.basepath\?\?""\}/
+const getBasePathMatch = getBasePathRegex.exec(content)
+if (!getBasePathMatch) {
+  console.log("ℹ stacked-pages patch: getBasePath function not found — skipping")
+  process.exit(0)
 }
+const getBasePathFn = getBasePathMatch[1]
+const getBasePathEnd = getBasePathMatch.index + getBasePathMatch[0].length
+
+// Search for getCurrentSlug() only in the portion of the file that comes AFTER
+// getBasePath is defined. This prevents accidentally patching the example
+// component's getCurrentSlug, which has the same shape but no getBasePath.
+const afterGetBasePath = content.slice(getBasePathEnd)
+
+const slugFnRegex =
+  /function (\w+)\(\)\{let (\w+)=window\.location\.pathname;return \2\.startsWith\("\/"\)&&\(\2=\2\.slice\(1\)\),\2\.endsWith\("\/"\)&&\(\2=\2\.slice\(0,-1\)\),\2\|\|"index"\}/
+const slugMatch = slugFnRegex.exec(afterGetBasePath)
+
+if (!slugMatch) {
+  console.log(
+    "ℹ stacked-pages patch: getCurrentSlug pattern not found (already patched or plugin changed)",
+  )
+  process.exit(0)
+}
+
+const fn = slugMatch[1]
+const v = slugMatch[2]
+const bp = "_bp"
+
+const replacement =
+  `function ${fn}(){` +
+  `let ${v}=window.location.pathname;` +
+  `${v}.startsWith("/")&&(${v}=${v}.slice(1));` +
+  `${v}.endsWith("/")&&(${v}=${v}.slice(0,-1));` +
+  // Strip base path (e.g. "/quartz_test") so resolveBasePath() doesn't double it
+  `let ${bp}=${getBasePathFn}();` +
+  `${bp}.startsWith("/")&&(${bp}=${bp}.slice(1));` +
+  `if(${bp}&&${v}.startsWith(${bp}+"/")){${v}=${v}.slice(${bp}.length+1)}` +
+  `else if(${bp}&&${v}===${bp}){return"index"}` +
+  `return ${v}||"index"` +
+  `}`
+
+const absoluteStart = getBasePathEnd + slugMatch.index
+const result =
+  content.slice(0, absoluteStart) +
+  replacement +
+  content.slice(absoluteStart + slugMatch[0].length)
+
+writeFileSync(distFile, result)
+console.log("✓ Patched stacked-pages: getCurrentSlug() now strips base path before storing slug")

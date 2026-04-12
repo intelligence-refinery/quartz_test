@@ -43,7 +43,7 @@ jobs:
       - name: Install Quartz plugins
         run: npx quartz plugin install
       - name: Patch plugins
-        run: node scripts/patch-explorer.mjs
+        run: node scripts/patch-explorer.mjs && node scripts/patch-stacked-pages.mjs
       - name: Build Quartz
         run: npx quartz build
       - name: Upload artifact

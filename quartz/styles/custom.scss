@@ -182,29 +182,6 @@ article {
   padding-left: 0 !important;
 }
 
-// Side-by-side layout for afterBody (Graph View + Backlinks)
-.page-footer {
-  display: flex;
-  flex-direction: row;
-  gap: 2rem;
-  align-items: flex-start;
-
-  & > .graph {
-    flex: 2;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-
-  & > .backlinks {
-    flex: 1;
-    min-width: 0;
-  }
-
-  @media (max-width: 800px) {
-    flex-direction: column;
-  }
-}
-
 // Mobile: show margin notes inline
 @media (max-width: 1400px) {
   .margin-note {
