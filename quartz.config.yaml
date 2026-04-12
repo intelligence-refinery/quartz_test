@@ -80,8 +80,8 @@ plugins:
   - source: github:quartz-community/table-of-contents
     enabled: true
     layout:
-      position: right
-      priority: 100
+      position: left
+      priority: 40
     options:
       collapseByDefault: true
   - source: github:quartz-community/crawl-links
@@ -169,7 +169,7 @@ plugins:
       groupOptions:
         grow: true
   - source: github:quartz-community/backlinks
-    enabled: true
+    enabled: false
     options:
       hideWhenEmpty: true
     layout:
