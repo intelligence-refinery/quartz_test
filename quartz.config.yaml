@@ -230,7 +230,6 @@ plugins:
       title: Recent Notes
       limit: 3
       showTags: true
-      linkToMore: true
     layout:
       position: left
       priority: 60
