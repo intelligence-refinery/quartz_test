@@ -181,10 +181,13 @@ plugins:
       position: beforeBody
       priority: 10
   - source: github:quartz-community/content-meta
-    enabled: falase
+    enabled: true
     layout:
       position: beforeBody
       priority: 20
+    options:
+      showReadingTime: false
+      showComma: false
   - source: github:quartz-community/tag-list
     enabled: true
     layout:
