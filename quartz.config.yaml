@@ -142,6 +142,9 @@ plugins:
     enabled: true
   - source: github:quartz-community/tag-page
     enabled: true
+    layout:
+      position: left
+      priority: 100
   - source: github:quartz-community/explorer
     enabled: true
     layout:
@@ -152,13 +155,13 @@ plugins:
   - source: github:quartz-community/graph
     enabled: true
     layout:
-      position: left
-      priority: 30
+      position: right
+      priority: 25
   - source: github:quartz-community/search
     enabled: true
     layout:
       position: left
-      priority: 20
+      priority: 15
       group: toolbar
       groupOptions:
         grow: true
@@ -175,7 +178,7 @@ plugins:
       position: beforeBody
       priority: 10
   - source: github:quartz-community/content-meta
-    enabled: true
+    enabled: falase
     layout:
       position: beforeBody
       priority: 20
@@ -193,13 +196,13 @@ plugins:
     enabled: true
     layout:
       position: left
-      priority: 30
+      priority: 20
       group: toolbar
   - source: github:quartz-community/reader-mode
     enabled: true
     layout:
       position: left
-      priority: 35
+      priority: 25
       group: toolbar
   - source: github:quartz-community/breadcrumbs
     enabled: true
@@ -222,7 +225,15 @@ plugins:
         GitHub: https://github.com/jackyzha0/quartz
         Discord Community: https://discord.gg/cRFFHYye7t
   - source: github:quartz-community/recent-notes
-    enabled: false
+    enabled: true
+    options:
+      title: Recent Notes
+      limit: 3
+      showTags: true
+      linkToMore: true
+    layout:
+      position: left
+      priority: 60
   - source: github:quartz-community/spacer
     enabled: true
     options: {}
@@ -259,6 +270,10 @@ plugins:
     enabled: true
     options:
       theme: default
+  - source: github:quartz-community/tui
+    enabled: true
+    options: {}
+    order: 50
 layout:
   groups:
     toolbar:
