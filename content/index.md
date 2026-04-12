@@ -1,6 +1,7 @@
 ---
 title: Welcome to Intelligence Refinery
 draft: false
+enableToc: false
 ---
 <div class="section-grid">
 
