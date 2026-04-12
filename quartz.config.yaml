@@ -83,7 +83,7 @@ plugins:
       position: left
       priority: 40
     options:
-      collapseByDefault: true
+      collapseByDefault: false
   - source: github:quartz-community/crawl-links
     enabled: true
     options:
@@ -116,7 +116,7 @@ plugins:
   - source: github:quartz-community/encrypted-pages
     enabled: true
   - source: github:quartz-community/stacked-pages
-    enabled: false
+    enabled: true
     layout:
       position: afterBody
       priority: 50
@@ -158,8 +158,9 @@ plugins:
   - source: github:quartz-community/graph
     enabled: true
     layout:
-      position: right
-      priority: 50
+      position: afterBody
+      priority: 90
+      group: footerbar
   - source: github:quartz-community/search
     enabled: true
     layout:
@@ -169,12 +170,13 @@ plugins:
       groupOptions:
         grow: true
   - source: github:quartz-community/backlinks
-    enabled: false
+    enabled: true
     options:
       hideWhenEmpty: true
     layout:
-      position: right
-      priority: 90
+      position: afterBody
+      priority: 50
+      group: footerbar
   - source: github:quartz-community/article-title
     enabled: true
     layout:
