@@ -189,31 +189,19 @@ article {
   gap: 2rem;
   align-items: flex-start;
 
-  & > * {
-    min-width: 0;
-  }
-
-  & > *:first-child {
+  & > .graph {
     flex: 2;
-  }
-
-  & > *:last-child {
-    flex: 1;
-  }
-
-  // Force graph to fill its flex slot
-  .graph {
-    width: 100%;
+    min-width: 0;
     box-sizing: border-box;
+  }
+
+  & > .backlinks {
+    flex: 1;
+    min-width: 0;
   }
 
   @media (max-width: 800px) {
     flex-direction: column;
-
-    & > *:first-child,
-    & > *:last-child {
-      width: 100%;
-    }
   }
 }
 
