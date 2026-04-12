@@ -42,6 +42,8 @@ jobs:
         run: npm ci
       - name: Install Quartz plugins
         run: npx quartz plugin install
+      - name: Patch plugins
+        run: node scripts/patch-explorer.mjs
       - name: Build Quartz
         run: npx quartz build
       - name: Upload artifact

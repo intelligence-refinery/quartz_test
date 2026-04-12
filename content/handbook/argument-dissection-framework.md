@@ -2,7 +2,7 @@
 title: Argument Dissection Framework
 Created on: 2025-12-29
 Updated on: 2026-02-08
-quartz-properties: true
+quartz-properties: false
 quartz-properties-collapse: false
 tags:
   - argument
