@@ -7,7 +7,7 @@ enableToc: false
 
 <div class="section-card">
 
-## 📚 [Handbooks](/tags)
+## 📚 Handbooks
 
 - [Getting Started with Claude Code](getting-started-with-cc.md) - Guides and documentation for working effectively with AI coding assistants.
 
@@ -24,7 +24,7 @@ enableToc: false
 
 <div class="section-card">
 
-## 🗂️ [Slipbox](/slipbox)
+## 🗂️ Slipbox
 
 - [Should Read List](should-read-list.md) - Curated notes and knowledge management resources.
 
@@ -32,7 +32,7 @@ enableToc: false
 
 <div class="section-card">
 
-## 🥖 [Baking](/baking)
+## 🥖 Baking
 
 - [Bread](bread.md) - Recipes and techniques for baking.
 

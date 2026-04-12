@@ -136,6 +136,9 @@ plugins:
     enabled: true
   - source: github:quartz-community/canvas-page
     enabled: true
+    layout:
+      position: left
+      priority: 100
   - source: github:quartz-community/content-page
     enabled: true
   - source: github:quartz-community/folder-page
