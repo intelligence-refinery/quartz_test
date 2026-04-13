@@ -1,0 +1,23 @@
+filters:
+  and:
+    - file.hasTag("argument")
+properties:
+  file.ctime:
+    displayName: Created On
+  file.mtime:
+    displayName: Modified On
+views:
+  - type: table
+    name: Table
+    order:
+      - title
+      - tags
+      - file.ctime
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: ASC
+      - property: file.ctime
+        direction: DESC
+    columnSize:
+      note.title: 281

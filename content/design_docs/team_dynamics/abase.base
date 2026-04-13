@@ -1,0 +1,19 @@
+views:
+  - type: table
+    name: Quartz view
+    filters:
+      and:
+        - file.name.contains("team")
+        - file.ext == "md"
+    order:
+      - title
+      - file.tags
+      - file.ctime
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC
+    indentProperties: true
+    columnSize:
+      note.title: 382
+    imageAspectRatio: 0.75

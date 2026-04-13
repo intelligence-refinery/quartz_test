@@ -15,7 +15,7 @@ enableToc: false
 
 <div class="section-card">
 
-## 🍳 [How-Tos](/tags/framework)
+## 🍳 [How-Tos](design_docs/team_dynamics/abase.base)
 
 - [Data Profile Report](data-profile-report-cc-dbt.md) - Technical recipes for data engineering and analytics workflows.
 - [Hosting a Quartz Site](host-quartz-site.md) - Step-by-step guides for deploying and maintaining your Quartz site.

@@ -4,6 +4,8 @@ title: How to foster the desire to improve in teams?
 ## Why now
 - Teams can often stagnate
 
+[[content/design_docs/team_dynamics/Untitled.canvas|Untitled]]
+
 ## Terminology
  
 

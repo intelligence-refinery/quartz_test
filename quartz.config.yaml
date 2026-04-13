@@ -247,8 +247,6 @@ plugins:
       display: mobile-only
   - source: github:quartz-community/bases-page
     enabled: true
-    options: {}
-    order: 50
   - source: github:quartz-community/note-properties
     enabled: true
     options:
