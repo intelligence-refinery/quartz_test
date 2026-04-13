@@ -159,6 +159,34 @@ plugins:
     enabled: true
     layout:
       position: afterBody
+    options:
+      localGraph:
+        drag: true
+        zoom: true
+        depth: 1
+        scale: 1.1
+        repelForce: 0.9
+        centerForce: 0.3
+        linkDistance: 50
+        fontSize: 0.4
+        opacityScale: 1
+        removeTags: [ ]
+        showTags: true
+        enableRadial: false
+      globalGraph:
+        drag: true
+        zoom: true
+        depth: -1
+        scale: 0.9
+        repelForce: 0.9
+        centerForce: 0.3
+        linkDistance: 30
+        fontSize: 0.4
+        opacityScale: 1
+        removeTags: [ ]
+        showTags: true
+        focusOnHover: true
+        enableRadial: true
   - source: github:quartz-community/search
     enabled: true
     layout:
